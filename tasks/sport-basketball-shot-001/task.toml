@@ -1,0 +1,47 @@
+schema_version = "1.4"
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/sport-basketball-shot-001"
+version = "0.3.0"
+description = "Will It Go In? Predict five three-point attempts in a real basketball game from paired views cut before the outcome."
+keywords = ["vle", "basketball", "stereo", "ballistics", "competitive-sports", "sport"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D07 Competitive Sports"
+capability = "III. Super-Decoding"
+modality = "silent_video"
+source_platform = "Kaggle / UCLouvain APIDIS"
+source_id = "gabrielvanzandycke/apidis-videos-part-1, apidis-videos-part-2, apidis-metadata. 2008-04-09 Q1 and Q2, cameras 1 and 5"
+source_license = "CC-BY-NC-SA-3.0-IGO"
+# APIDIS project, Image and Signal Processing Group, UCLouvain.
+# Source, credits and research terms https://ispgroup.gitlab.io/code/apidis/
+# Kaggle publisher Gabriel Van Zandycke. Non-commercial video signal processing research only.
+# Adaptations include truncation, clock masking, color adjustment, paired views,
+# camera calibration, numbered cards and re-encoding under the same license.
+# https://creativecommons.org/licenses/by-nc-sa/3.0/igo/legalcode.en
+face_policy = "public_video_exception"
+audio_removed = true
+video_resolution = "1920x864"
+video_fps = 18
+video_duration_sec = 20
+reward_rule = "1 iff the five exact JSON boolean predictions all match the recorded outcomes, otherwise 0."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 900
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
