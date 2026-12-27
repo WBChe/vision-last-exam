@@ -1,0 +1,50 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/sport-penalty-outcome-001"
+version = "0.2.0"
+description = "Goal, Save, or Miss? Predict Five Penalty Kicks from Early Ball Flight and Goalkeeper Motion"
+keywords = ["vle", "sport", "soccer", "penalty", "goalkeeper", "trajectory"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D07 Competitive Sports"
+capability = "III. Super-Decoding"
+modality = "silent_video"
+audio_removed = true
+# Original stadium footage by 𐰇𐱅𐰚𐰤 on Wikimedia Commons. Source revisions by page ID:
+# 122739313  https://commons.wikimedia.org/w/index.php?oldid=962677804
+# 130118476  https://commons.wikimedia.org/w/index.php?oldid=962678092
+# 164722071  https://commons.wikimedia.org/w/index.php?oldid=1143001969
+# 172122325  https://commons.wikimedia.org/w/index.php?oldid=1143002159
+# 185109803  https://commons.wikimedia.org/w/index.php?oldid=1224412744
+# Source recordings and adapted input.mp4 are licensed under CC BY-SA 4.0.
+# https://creativecommons.org/licenses/by-sa/4.0/
+# Changes include selection, reordering, stabilization by cropping, downsampling,
+# jersey number pixelation, audio and metadata removal, trimming, title cards
+# and H.264 encoding. Keep attribution and license with redistributed video.
+face_policy = "public_video_exception"
+source_platform = "Wikimedia Commons"
+source_id = "Commons page IDs 122739313, 130118476, 164722071, 172122325, 185109803"
+source_license = "CC-BY-SA-4.0"
+video_resolution = "768x432"
+video_fps = 30
+video_duration_sec = 16.333333
+reward_rule = "Exact match on all five original kick outcomes. Each key play1 through play5 must occur once, with goal, save or miss as its lowercase value. Invalid or missing answers score zero."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+network_mode = "public"
+workdir = "/workspace"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
