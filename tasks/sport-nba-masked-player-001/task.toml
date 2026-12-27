@@ -1,0 +1,47 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/sport-nba-masked-player-001"
+version = "0.1.0"
+description = "Identify the gray silhouette in each of three five-second NBA plays and match all three names to their title cards."
+keywords = ["vle", "basketball", "action-recognition", "sports", "silent-video", "D07", "sport"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D07 Competitive Sports"
+capability = "III. Super-Decoding"
+modality = "silent_video"
+source_platform = "wikimedia_commons, espn"
+source_id = "File:NBA室内篮球比赛.webm, ESPN 50556885, ESPN 50628793"
+source_license = "Local evaluation only. Clip 1 CC-BY-3.0 per uploader, underlying rights unverified. Clips 2 and 3 ESPN, redistribution permission unconfirmed."
+# Clip 1 by flypotato, NBA室内篮球比赛, https://commons.wikimedia.org/w/index.php?oldid=1296198735
+# https://creativecommons.org/licenses/by/3.0/
+# Clip 2 https://www.espn.com/video/clip/_/id/50556885
+# Clip 3 https://www.espn.com/video/clip/_/id/50628793
+# Excerpted, muted, masked and re-encoded with title cards. Clips 2 and 3 cropped.
+face_policy = "public_broadcast_exception"
+audio_removed = true
+video_resolution = "1080x1920"
+video_fps = 30
+video_duration_sec = 18
+reward_rule = "1 if all three normalized roster names match their corresponding title cards, 0 otherwise."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
