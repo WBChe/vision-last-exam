@@ -17,7 +17,8 @@ capability = "III. Super-Decoding"
 modality = "silent_video"
 source_platform = "wikimedia_commons, espn"
 source_id = "File:NBA室内篮球比赛.webm, ESPN 50556885, ESPN 50628793"
-source_license = "Local evaluation only. Clip 1 CC-BY-3.0 per uploader, underlying rights unverified. Clips 2 and 3 ESPN, redistribution permission unconfirmed."
+source_license = "CC-BY-3.0 for clip 1 as marked by its uploader and for the contributor's original edits. The contributor confirms public redistribution of the two ESPN excerpts. No CC license is asserted for the underlying ESPN broadcasts."
+# The contributor's redistribution statement has not been independently verified.
 # Clip 1 by flypotato, NBA室内篮球比赛, https://commons.wikimedia.org/w/index.php?oldid=1296198735
 # https://creativecommons.org/licenses/by/3.0/
 # Clip 2 https://www.espn.com/video/clip/_/id/50556885
