@@ -1,0 +1,42 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/phys-cup-water-split-001"
+version = "0.1.0"
+description = "Infer the final water split between two paper cups after repeated pours in four rounds."
+keywords = ["vle", "phys", "fluid-mechanics", "volume-estimation", "conservation-of-volume"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+capability = "III. Super-Decoding"
+modality = "silent_video"
+source_platform = "original_capture"
+source_id = "water-test-rounds-1-4"
+source_license = "Original footage by WBChe. The creator authorized publication on the contributor's fork for VLE review."
+face_policy = "strict_zero_face"
+audio_removed = true
+video_resolution = "1280x720"
+video_fps = 30
+video_duration_sec = 88.3
+reward_rule = "Binary {0, 1}. All four ordered pairs of final water fractions must match exactly."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

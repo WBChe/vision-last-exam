@@ -1,0 +1,124 @@
+{
+  "task": "phys-cup-water-split-001",
+  "version": "0.1.0",
+  "frozen_utc": "2026-12-31T18:39:08.173484+00:00",
+  "sha256": {
+    "instruction.md": "aa8fe59e6801033aea75852c683a35b321ad0b39158a87bed5c488db92b63208",
+    "environment/assets/input.mp4": "b2da8cbcaa4c07864285117562d48cb1c13f64b299306fc0411b3605f11afb3f",
+    "task.toml": "939f111116f3d30eb013ca417b9aaf948903b8c64e8cfa8aec60409f33ab6f61",
+    "tests/test.sh": "eca978a1ef58ebb94b7158e7ac8951cf0156f1d762a16e7ab614b92172344ce7",
+    "tests/evaluate.py": "7bd797de8e27dd3b24ab68ca6704ac6cd6036405611585a8f361ca34f5bcb785",
+    "tests/gt.json": "a1d42fadf5c5fd30f039aa97f4a808d0e37e95f846008e041657ac1598c802e3"
+  },
+  "agent": "Codex",
+  "model_selection": "Inherit runtime model and effort for both independent Codex sessions.",
+  "parent_conversation_inherited": false,
+  "attempts_per_condition": 1,
+  "web_search": 0,
+  "conditions": {
+    "video": [
+      "instruction.md",
+      "environment/assets/input.mp4"
+    ],
+    "text_only": [
+      "instruction.md"
+    ]
+  },
+  "primary": "video",
+  "control_only": "text_only",
+  "timeout_sec": 7200,
+  "scoring": "One final submission per session. Score with unchanged tests/test.sh after completion. Report both outcomes.",
+  "video": {
+    "condition": "video",
+    "attempt": 1,
+    "model": "gpt-6.3-astra",
+    "provider": "openai",
+    "reasoning_effort": "xhigh",
+    "codex_version": "0.180.0",
+    "parent_conversation_inherited": false,
+    "web_search": 0,
+    "outer_sandbox_network_access": true,
+    "solver_shell_network": "isolated via bubblewrap --unshare-net",
+    "started_utc": "2026-12-31T18:39:55.562Z",
+    "completed_utc": "2026-12-31T18:49:47.224Z",
+    "elapsed_sec": 591.662,
+    "timeout_sec": 7200,
+    "answer_sha256": "c1714de675cda2079c0d872691c24ef56c6d0b4fee846d6394c771981c392693",
+    "submitted_utc": "2026-12-31T18:49:42.068657+00:00",
+    "verifier_exit": 0,
+    "valid_format": true,
+    "total_rounds": 4,
+    "reward": 0,
+    "exact_round_matches": 3,
+    "missed": [
+      "round3"
+    ],
+    "prediction": {
+      "round1": [
+        "1/2",
+        "1/2"
+      ],
+      "round2": [
+        "2/3",
+        "1/3"
+      ],
+      "round3": [
+        "1/3",
+        "2/3"
+      ],
+      "round4": [
+        "1/3",
+        "2/3"
+      ]
+    },
+    "audited_tool_calls": 30
+  },
+  "text_only": {
+    "condition": "text_only",
+    "attempt": 1,
+    "model": "gpt-6.3-astra",
+    "provider": "openai",
+    "reasoning_effort": "xhigh",
+    "codex_version": "0.180.0",
+    "parent_conversation_inherited": false,
+    "web_search": 0,
+    "outer_sandbox_network_access": true,
+    "solver_shell_network": "isolated via bubblewrap --unshare-net",
+    "started_utc": "2026-12-31T18:50:01.703Z",
+    "completed_utc": "2026-12-31T18:50:23.992Z",
+    "elapsed_sec": 22.289,
+    "timeout_sec": 7200,
+    "answer_sha256": "0dec8b04f34eeaa1151864f49bb5220f666a1ae90b8629d530df4f26d5957e44",
+    "submitted_utc": "2026-12-31T18:50:20.881481+00:00",
+    "verifier_exit": 0,
+    "valid_format": true,
+    "total_rounds": 4,
+    "reward": 0,
+    "exact_round_matches": 0,
+    "missed": [
+      "round1",
+      "round2",
+      "round3",
+      "round4"
+    ],
+    "prediction": {
+      "round1": [
+        "1",
+        "0"
+      ],
+      "round2": [
+        "1/3",
+        "2/3"
+      ],
+      "round3": [
+        "2/3",
+        "1/3"
+      ],
+      "round4": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    "audited_tool_calls": 2
+  }
+}
